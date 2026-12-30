@@ -1,0 +1,467 @@
+<UserControl
+    x:Class="YTExport.Views.Components.DashboardView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+    xmlns:components="clr-namespace:YTExport.ViewModels.Components"
+    xmlns:converters="clr-namespace:YTExport.Converters"
+    xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+    x:Name="UserControl"
+    x:DataType="components:DashboardViewModel"
+    Loaded="UserControl_OnLoaded"
+>
+    <DockPanel>
+        <!--  Header  -->
+        <Border
+            Background="{DynamicResource YTSurfaceBrush}"
+            BorderBrush="{DynamicResource YTBorderBrush}"
+            BorderThickness="0,0,0,1"
+            DockPanel.Dock="Top"
+        >
+            <StackPanel>
+                <Grid Margin="24,16,20,12" ColumnDefinitions="*,Auto,Auto">
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="10">
+                        <Image
+                            Width="40"
+                            Height="40"
+                            VerticalAlignment="Center"
+                            Source="avares://YTExport/favicon.png"
+                        />
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontSize="24"
+                            FontWeight="Bold"
+                            Foreground="{DynamicResource YTTextBrush}"
+                            Text="YTExport"
+                        />
+                    </StackPanel>
+
+                    <!--  Auth button  -->
+                    <Button
+                        Grid.Column="1"
+                        MinWidth="40"
+                        MinHeight="40"
+                        Margin="8,0,0,0"
+                        Padding="8"
+                        VerticalAlignment="Center"
+                        Command="{Binding ShowAuthSetupCommand}"
+                        Foreground="{DynamicResource YTMutedBrush}"
+                        Theme="{DynamicResource MaterialFlatButton}"
+                        ToolTip.Tip="{Binding LocalizationManager.AuthTooltip}"
+                    >
+                        <materialIcons:MaterialIcon Width="22" Height="22" Kind="AccountKey" />
+                    </Button>
+
+                    <!--  Settings button  -->
+                    <Button
+                        Grid.Column="2"
+                        MinWidth="40"
+                        MinHeight="40"
+                        Margin="6,0,0,0"
+                        Padding="8"
+                        VerticalAlignment="Center"
+                        Command="{Binding ShowSettingsCommand}"
+                        Foreground="{DynamicResource YTMutedBrush}"
+                        Theme="{DynamicResource MaterialFlatButton}"
+                        ToolTip.Tip="{Binding LocalizationManager.SettingsTooltip}"
+                    >
+                        <materialIcons:MaterialIcon Width="22" Height="22" Kind="Settings" />
+                    </Button>
+                </Grid>
+
+                <!--  Query  -->
+                <Grid Margin="24,0,24,20" ColumnDefinitions="*,Auto">
+                    <Border
+                        Padding="8,4"
+                        Background="{DynamicResource YTCanvasBrush}"
+                        BorderBrush="{DynamicResource YTBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                    >
+                        <TextBox
+                            x:Name="QueryTextBox"
+                            MinHeight="42"
+                            AcceptsReturn="True"
+                            FontSize="16"
+                            MaxLines="4"
+                            PlaceholderText="{Binding LocalizationManager.QueryPlaceholderText}"
+                            ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                            Text="{Binding Query}"
+                            Theme="{DynamicResource SoloTextBox}"
+                            ToolTip.Tip="{Binding LocalizationManager.QueryTooltip}"
+                        >
+                            <TextBox.InnerLeftContent>
+                                <materialIcons:MaterialIcon
+                                    Width="22"
+                                    Height="22"
+                                    Margin="4,0,8,0"
+                                    Foreground="{DynamicResource YTMutedBrush}"
+                                    Kind="Search"
+                                />
+                            </TextBox.InnerLeftContent>
+                        </TextBox>
+                    </Border>
+
+                    <Button
+                        x:Name="ProcessQueryButton"
+                        Grid.Column="1"
+                        MinWidth="56"
+                        Margin="10,0,0,0"
+                        VerticalAlignment="Stretch"
+                        Classes="ytPrimary"
+                        Command="{Binding ProcessQueryCommand}"
+                        IsDefault="True"
+                        Theme="{DynamicResource MaterialOutlineButton}"
+                        ToolTip.Tip="{Binding LocalizationManager.ProcessQueryTooltip}"
+                    >
+                        <materialIcons:MaterialIcon Width="24" Height="24" Kind="ArrowRight" />
+                    </Button>
+                </Grid>
+
+                <!--  Progress  -->
+                <ProgressBar
+                    Height="3"
+                    Background="Transparent"
+                    Foreground="{DynamicResource YTAccentBrush}"
+                    IsIndeterminate="{Binding IsProgressIndeterminate}"
+                    Value="{Binding Progress.Current.Fraction, Mode=OneWay}"
+                />
+            </StackPanel>
+        </Border>
+
+        <!--  Body  -->
+        <Panel Background="{DynamicResource YTCanvasBrush}" DockPanel.Dock="Bottom">
+            <!--  Placeholder  -->
+            <Border
+                MaxWidth="480"
+                Margin="24"
+                Padding="28,24"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="{DynamicResource YTSurfaceBrush}"
+                BorderBrush="{DynamicResource YTBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="16"
+                IsVisible="{Binding !Downloads.Count}"
+            >
+                <StackPanel Orientation="Vertical" Spacing="16">
+                    <Border
+                        Width="64"
+                        Height="64"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource YTCanvasBrush}"
+                        CornerRadius="14"
+                    >
+                        <Image
+                            Width="58"
+                            Height="58"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Source="avares://YTExport/favicon.png"
+                        />
+                    </Border>
+
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="15"
+                        Foreground="{DynamicResource YTMutedBrush}"
+                        Inlines="{Binding LocalizationManager.DashboardPlaceholder, Converter={x:Static converters:MarkdownToInlinesConverter.Instance}}"
+                        LineSpacing="8"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap"
+                    />
+                </StackPanel>
+            </Border>
+
+            <!--  Downloads  -->
+            <Border
+                Margin="24,16,24,24"
+                Background="{DynamicResource YTSurfaceBrush}"
+                BorderBrush="{DynamicResource YTBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                IsVisible="{Binding !!Downloads.Count}"
+            >
+                <DataGrid
+                    Background="{DynamicResource YTSurfaceBrush}"
+                    BorderThickness="0"
+                    ColumnWidth="Auto"
+                    RowHeight="58"
+                    ColumnHeaderHeight="40"
+                    GridLinesVisibility="Horizontal"
+                    HeadersVisibility="Column"
+                    HorizontalScrollBarVisibility="Disabled"
+                    ItemsSource="{Binding Downloads}"
+                    VerticalScrollBarVisibility="Visible"
+                >
+                    <DataGrid.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem
+                                Command="{Binding RemoveSuccessfulDownloadsCommand}"
+                                Header="{Binding LocalizationManager.ContextMenuRemoveSuccessful}"
+                            />
+                            <MenuItem
+                                Command="{Binding RemoveInactiveDownloadsCommand}"
+                                Header="{Binding LocalizationManager.ContextMenuRemoveInactive}"
+                            />
+                            <Separator />
+                            <MenuItem
+                                Command="{Binding RestartFailedDownloadsCommand}"
+                                Header="{Binding LocalizationManager.ContextMenuRestartFailed}"
+                            />
+                            <Separator />
+                            <MenuItem
+                                Command="{Binding CancelAllDownloadsCommand}"
+                                Header="{Binding LocalizationManager.ContextMenuCancelAll}"
+                            />
+                        </ContextMenu>
+                    </DataGrid.ContextMenu>
+                    <DataGrid.Columns>
+                        <!--  Thumbnail  -->
+                        <DataGridTemplateColumn>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image
+                                        Width="64"
+                                        Height="40"
+                                        Margin="8,0"
+                                        Stretch="UniformToFill"
+                                        asyncImageLoader:ImageLoader.Source="{Binding Video, Converter={x:Static converters:VideoToLowestQualityThumbnailUrlStringConverter.Instance}}"
+                                    />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!--  File name  -->
+                        <DataGridTemplateColumn
+                            Width="*"
+                            Header="{Binding #UserControl.DataContext.LocalizationManager.DownloadsFileColumnHeader}"
+                            SortMemberPath="FileName"
+                        >
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        FontSize="14"
+                                        FontWeight="Medium"
+                                        Foreground="{DynamicResource YTTextBrush}"
+                                        Text="{Binding FileName}"
+                                        TextTrimming="CharacterEllipsis"
+                                        ToolTip.Tip="{Binding FileName}"
+                                    />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!--  Status  -->
+                        <DataGridTemplateColumn
+                            MinWidth="116"
+                            Header="{Binding #UserControl.DataContext.LocalizationManager.DownloadsStatusColumnHeader}"
+                            SortMemberPath="Progress.Current.Fraction"
+                        >
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="Auto,Auto">
+                                        <!--  Progress  -->
+                                        <ProgressBar
+                                            Grid.Column="0"
+                                            Margin="0,0,6,0"
+                                            IsIndeterminate="{Binding IsProgressIndeterminate}"
+                                            IsVisible="{Binding Status, Converter={x:Static converters:EqualityConverter.IsEqual}, ConverterParameter={x:Static components:DownloadStatus.Started}}"
+                                            Theme="{DynamicResource MaterialCircularProgressBar}"
+                                            Value="{Binding Progress.Current.Fraction, Mode=OneWay}"
+                                        />
+
+                                        <!--  Status  -->
+                                        <TextBlock
+                                            x:Name="StatusTextBlock"
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center"
+                                            Classes.canceled="{Binding Status, Converter={x:Static converters:EqualityConverter.IsEqual}, ConverterParameter={x:Static components:DownloadStatus.Canceled}}"
+                                            Classes.completed="{Binding Status, Converter={x:Static converters:EqualityConverter.IsEqual}, ConverterParameter={x:Static components:DownloadStatus.Completed}}"
+                                            Classes.enqueued="{Binding Status, Converter={x:Static converters:EqualityConverter.IsEqual}, ConverterParameter={x:Static components:DownloadStatus.Enqueued}}"
+                                            Classes.failed="{Binding Status, Converter={x:Static converters:EqualityConverter.IsEqual}, ConverterParameter={x:Static components:DownloadStatus.Failed}}"
+                                            Classes.started="{Binding Status, Converter={x:Static converters:EqualityConverter.IsEqual}, ConverterParameter={x:Static components:DownloadStatus.Started}}"
+                                            PointerReleased="StatusTextBlock_OnPointerReleased"
+                                            TextTrimming="CharacterEllipsis"
+                                        >
+                                            <TextBlock.Resources>
+                                                <ResourceDictionary>
+                                                    <ResourceDictionary.ThemeDictionaries>
+                                                        <ResourceDictionary x:Key="Default">
+                                                            <SolidColorBrush
+                                                                x:Key="SuccessBrush"
+                                                                Color="DarkGreen"
+                                                            />
+                                                            <SolidColorBrush
+                                                                x:Key="CanceledBrush"
+                                                                Color="DarkOrange"
+                                                            />
+                                                            <SolidColorBrush
+                                                                x:Key="FailedBrush"
+                                                                Color="DarkRed"
+                                                            />
+                                                        </ResourceDictionary>
+                                                        <ResourceDictionary x:Key="Dark">
+                                                            <SolidColorBrush
+                                                                x:Key="SuccessBrush"
+                                                                Color="LightGreen"
+                                                            />
+                                                            <SolidColorBrush
+                                                                x:Key="CanceledBrush"
+                                                                Color="Orange"
+                                                            />
+                                                            <SolidColorBrush
+                                                                x:Key="FailedBrush"
+                                                                Color="OrangeRed"
+                                                            />
+                                                        </ResourceDictionary>
+                                                    </ResourceDictionary.ThemeDictionaries>
+                                                </ResourceDictionary>
+                                            </TextBlock.Resources>
+                                            <TextBlock.Styles>
+                                                <Style Selector="TextBlock">
+                                                    <Style Selector="^.enqueued">
+                                                        <Setter Property="Opacity" Value="0.7" />
+                                                        <Setter
+                                                            Property="Text"
+                                                            Value="{Binding LocalizationManager.DownloadStatusEnqueued}"
+                                                        />
+                                                    </Style>
+                                                    <Style Selector="^.started">
+                                                        <Setter
+                                                            Property="Text"
+                                                            Value="{Binding Progress.Current}"
+                                                        />
+                                                    </Style>
+                                                    <Style Selector="^.completed">
+                                                        <Setter
+                                                            Property="Foreground"
+                                                            Value="{DynamicResource SuccessBrush}"
+                                                        />
+                                                        <Setter
+                                                            Property="Text"
+                                                            Value="{Binding LocalizationManager.DownloadStatusCompleted}"
+                                                        />
+                                                    </Style>
+                                                    <Style Selector="^.canceled">
+                                                        <Setter
+                                                            Property="Foreground"
+                                                            Value="{DynamicResource CanceledBrush}"
+                                                        />
+                                                        <Setter
+                                                            Property="Text"
+                                                            Value="{Binding LocalizationManager.DownloadStatusCanceled}"
+                                                        />
+                                                    </Style>
+                                                    <Style Selector="^.failed">
+                                                        <Setter
+                                                            Property="Foreground"
+                                                            Value="{DynamicResource FailedBrush}"
+                                                        />
+                                                        <Setter
+                                                            Property="Text"
+                                                            Value="{Binding LocalizationManager.DownloadStatusFailed}"
+                                                        />
+                                                        <Setter Property="ToolTip.Tip">
+                                                            <Template>
+                                                                <TextBlock>
+                                                                    <Run
+                                                                        FontWeight="SemiBold"
+                                                                        Text="{Binding LocalizationManager.ClickToCopyErrorTooltip}"
+                                                                    />
+                                                                    <LineBreak />
+                                                                    <LineBreak />
+                                                                    <Run Text="{Binding ErrorMessage}" />
+                                                                </TextBlock>
+                                                            </Template>
+                                                        </Setter>
+                                                        <Setter Property="Cursor" Value="Hand" />
+                                                    </Style>
+                                                </Style>
+                                            </TextBlock.Styles>
+                                        </TextBlock>
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!--  Buttons  -->
+                        <DataGridTemplateColumn MinWidth="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                                        <!--  Show file  -->
+                                        <Button
+                                            Padding="4"
+                                            VerticalAlignment="Center"
+                                            Command="{Binding ShowFileCommand}"
+                                            IsVisible="{Binding $self.IsEffectivelyEnabled}"
+                                            Theme="{DynamicResource MaterialFlatButton}"
+                                            ToolTip.Tip="{Binding LocalizationManager.ShowFileTooltip}"
+                                        >
+                                            <materialIcons:MaterialIcon
+                                                Width="24"
+                                                Height="24"
+                                                Kind="FileFindOutline"
+                                            />
+                                        </Button>
+
+                                        <!--  Open file  -->
+                                        <Button
+                                            Padding="4"
+                                            VerticalAlignment="Center"
+                                            Command="{Binding OpenFileCommand}"
+                                            IsVisible="{Binding $self.IsEffectivelyEnabled}"
+                                            Theme="{DynamicResource MaterialFlatButton}"
+                                            ToolTip.Tip="{Binding LocalizationManager.PlayTooltip}"
+                                        >
+                                            <materialIcons:MaterialIcon
+                                                Width="24"
+                                                Height="24"
+                                                Kind="PlayCircleOutline"
+                                            />
+                                        </Button>
+
+                                        <!--  Cancel download  -->
+                                        <Button
+                                            Padding="4"
+                                            VerticalAlignment="Center"
+                                            Command="{Binding CancelCommand}"
+                                            IsVisible="{Binding $self.IsEffectivelyEnabled}"
+                                            Theme="{DynamicResource MaterialFlatButton}"
+                                            ToolTip.Tip="{Binding LocalizationManager.CancelDownloadTooltip}"
+                                        >
+                                            <materialIcons:MaterialIcon
+                                                Width="24"
+                                                Height="24"
+                                                Kind="CloseCircleOutline"
+                                            />
+                                        </Button>
+
+                                        <!--  Restart download  -->
+                                        <Button
+                                            Padding="4"
+                                            VerticalAlignment="Center"
+                                            Command="{Binding $parent[UserControl].((components:DashboardViewModel)DataContext).RestartDownloadCommand}"
+                                            CommandParameter="{Binding}"
+                                            IsVisible="{Binding IsCanceledOrFailed}"
+                                            Theme="{DynamicResource MaterialFlatButton}"
+                                            ToolTip.Tip="{Binding LocalizationManager.RestartDownloadTooltip}"
+                                        >
+                                            <materialIcons:MaterialIcon
+                                                Width="24"
+                                                Height="24"
+                                                Kind="Restart"
+                                            />
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </Panel>
+    </DockPanel>
+</UserControl>
