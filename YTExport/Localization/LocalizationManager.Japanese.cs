@@ -107,22 +107,6 @@ public partial class LocalizationManager
             [nameof(DownloadButton)] = "ダウンロード",
             [nameof(CancelButton)] = "キャンセル",
             // Dialog messages
-            [nameof(UkraineSupportTitle)] = "ウクライナへの支援に感謝します！",
-            [nameof(UkraineSupportMessage)] = """
-                ロシアが私の国に対してジェノサイドを伴う戦争を続ける中、自由のための闘いでウクライナを支えてくださる皆様に感謝します。
-
-                支援方法については「詳細」をクリックしてください。
-                """,
-            [nameof(LearnMoreButton)] = "詳細",
-            [nameof(UnstableBuildTitle)] = "開発版の警告",
-            [nameof(UnstableBuildMessage)] = """
-                {0} の開発版を使用中です。十分な試験が行われていないため、不具合が含まれる可能性があります。
-
-                開発版では自動更新が無効です。
-
-                安定版を入手するには「リリース一覧」をクリックしてください。
-                """,
-            [nameof(SeeReleasesButton)] = "リリース一覧",
             [nameof(FFmpegMissingTitle)] = "FFmpeg が見つかりません",
             [nameof(FFmpegMissingMessage)] = """
                 システムに FFmpeg が見つかりません。{0} の動作には FFmpeg が必要です。今すぐダウンロードしますか？

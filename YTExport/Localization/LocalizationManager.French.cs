@@ -111,22 +111,6 @@ public partial class LocalizationManager
         [nameof(DownloadButton)] = "TÉLÉCHARGER",
         [nameof(CancelButton)] = "ANNULER",
         // Dialog messages
-        [nameof(UkraineSupportTitle)] = "Merci de soutenir l'Ukraine !",
-        [nameof(UkraineSupportMessage)] = """
-            Alors que la Russie mène une guerre génocidaire contre mon pays, je suis reconnaissant envers tous ceux qui continuent à soutenir l'Ukraine dans notre combat pour la liberté.
-
-            Cliquez sur EN SAVOIR PLUS pour trouver des moyens d'aider.
-            """,
-        [nameof(LearnMoreButton)] = "EN SAVOIR PLUS",
-        [nameof(UnstableBuildTitle)] = "Avertissement : build instable",
-        [nameof(UnstableBuildMessage)] = """
-            Vous utilisez une version de développement de {0}. Ces versions ne sont pas rigoureusement testées et peuvent contenir des bugs.
-
-            Les mises à jour automatiques sont désactivées pour les versions de développement.
-
-            Cliquez sur VOIR LES VERSIONS pour télécharger une version stable.
-            """,
-        [nameof(SeeReleasesButton)] = "VOIR LES VERSIONS",
         [nameof(FFmpegMissingTitle)] = "FFmpeg est manquant",
         [nameof(FFmpegMissingMessage)] = """
             FFmpeg est introuvable sur votre système. Il est requis pour que {0} fonctionne. Voulez-vous le télécharger maintenant ?

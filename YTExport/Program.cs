@@ -15,8 +15,6 @@ public static class Program
 
     public static string VersionString { get; } = Version.ToString(3);
 
-    public static bool IsDevelopmentBuild { get; } = Version.Major is <= 0 or >= 999;
-
     public static string ProjectUrl { get; } = "https://github.com/diegoluanfs/YTExport";
 
     public static string ProjectReleasesUrl { get; } = $"{ProjectUrl}/releases";
