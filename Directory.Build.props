@@ -2,7 +2,8 @@
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <Version>999.9.9-dev</Version>
-    <Company>Tyrrrz</Company>
+    <Company>YTExport</Company>
+    <Product>YTExport</Product>
     <Copyright>Copyright (C) Oleksii Holub</Copyright>
     <Nullable>enable</Nullable>
     <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
