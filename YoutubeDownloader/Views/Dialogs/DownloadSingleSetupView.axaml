@@ -11,12 +11,14 @@
     Width="500"
     x:DataType="dialogs:DownloadSingleSetupViewModel"
 >
-    <Grid RowDefinitions="Auto,*,Auto,Auto">
+    <Grid Background="{DynamicResource YTSurfaceBrush}" RowDefinitions="Auto,*,Auto,Auto">
         <!--  Info  -->
-        <StackPanel Grid.Row="0" Margin="16" Orientation="Vertical" Spacing="8">
+        <StackPanel Grid.Row="0" Margin="22,20,22,14" Orientation="Vertical" Spacing="10">
             <!--  Title  -->
             <TextBlock
-                FontSize="19"
+                FontSize="20"
+                FontWeight="SemiBold"
+                Foreground="{DynamicResource YTTextBrush}"
                 Text="{Binding Video.Title}"
                 TextTrimming="CharacterEllipsis"
                 ToolTip.Tip="{Binding Video.Title}"
@@ -31,9 +33,9 @@
                 </TextBlock.ContextMenu>
             </TextBlock>
 
-            <StackPanel Orientation="Horizontal" Spacing="16">
+            <Grid ColumnDefinitions="*,Auto">
                 <!--  Author  -->
-                <StackPanel Orientation="Horizontal" Spacing="3">
+                <Grid ColumnDefinitions="Auto,*">
                     <materialIcons:MaterialIcon
                         Width="16"
                         Height="16"
@@ -41,14 +43,16 @@
                         Kind="UserOutline"
                     />
                     <TextBlock
-                        FontWeight="Light"
+                        Grid.Column="1"
+                        Margin="6,0,0,0"
+                        Foreground="{DynamicResource YTMutedBrush}"
                         Text="{Binding Video.Author.Title}"
                         TextTrimming="CharacterEllipsis"
                     />
-                </StackPanel>
+                </Grid>
 
                 <!--  Duration  -->
-                <StackPanel Orientation="Horizontal" Spacing="3">
+                <StackPanel Grid.Column="1" Margin="12,0,0,0" Orientation="Horizontal" Spacing="3">
                     <materialIcons:MaterialIcon
                         Width="16"
                         Height="16"
@@ -56,27 +60,36 @@
                         Kind="ClockOutline"
                     />
                     <TextBlock
-                        FontWeight="Light"
+                        Foreground="{DynamicResource YTMutedBrush}"
                         Text="{Binding Video.Duration, TargetNullValue=Live}"
                         TextTrimming="CharacterEllipsis"
                     />
                 </StackPanel>
-            </StackPanel>
+            </Grid>
         </StackPanel>
 
         <!--  Thumbnail  -->
         <Border
             Grid.Row="1"
-            BorderBrush="{DynamicResource MaterialDividerBrush}"
-            BorderThickness="0,1"
+            Margin="22,0,22,0"
+            Background="{DynamicResource YTCanvasBrush}"
+            BorderBrush="{DynamicResource YTBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="10"
+            ClipToBounds="True"
         >
-            <Image asyncImageLoader:ImageLoader.Source="{Binding Video, Converter={x:Static converters:VideoToHighestQualityThumbnailUrlStringConverter.Instance}}" />
+            <Image
+                MaxHeight="208"
+                Stretch="Uniform"
+                asyncImageLoader:ImageLoader.Source="{Binding Video, Converter={x:Static converters:VideoToHighestQualityThumbnailUrlStringConverter.Instance}}"
+            />
         </Border>
 
         <!--  Download options  -->
         <ComboBox
             Grid.Row="2"
-            Margin="16"
+            Margin="22,16,22,8"
+            MinHeight="48"
             materialAssists:ComboBoxAssist.Label="{Binding LocalizationManager.FormatLabel}"
             DockPanel.Dock="Left"
             ItemsSource="{Binding AvailableDownloadOptions}"
@@ -85,21 +98,30 @@
         >
             <ComboBox.ItemTemplate>
                 <DataTemplate>
-                    <StackPanel Spacing="2">
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="10">
+                        <!--  Format first, then its existing audio/video quality label  -->
+                        <TextBlock
+                            FontSize="14"
+                            FontWeight="Bold"
+                            Foreground="{DynamicResource YTTextBrush}"
+                            Text="{Binding Container, Mode=OneWay}"
+                        />
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <!--  Video quality / audio-only label  -->
                             <TextBlock
                                 Classes.audioOnly="{Binding IsAudioOnly}"
-                                FontWeight="SemiBold"
+                                FontWeight="Medium"
                             >
                                 <TextBlock.Styles>
                                     <Style Selector="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource YTMutedBrush}" />
                                         <Setter
                                             Property="Text"
                                             Value="{Binding VideoQuality, Mode=OneWay}"
                                         />
 
                                         <Style Selector="^.audioOnly">
+                                            <Setter Property="Foreground" Value="{DynamicResource YTAccentBrush}" />
                                             <Setter
                                                 Property="Text"
                                                 Value="{Binding #UserControl.DataContext.LocalizationManager.AudioLabel}"
@@ -124,31 +146,30 @@
                                 />
                             </Border>
                         </StackPanel>
-
-                        <!--  Container  -->
-                        <TextBlock FontWeight="Light" Text="{Binding Container, Mode=OneWay}" />
                     </StackPanel>
                 </DataTemplate>
             </ComboBox.ItemTemplate>
         </ComboBox>
 
         <!--  Buttons  -->
-        <UniformGrid Grid.Row="3" Margin="8" Columns="2">
-            <!--  Download  -->
-            <Button
-                Margin="8"
-                Command="{Binding ConfirmCommand}"
-                Content="{Binding LocalizationManager.DownloadButton}"
-                IsDefault="True"
-                Theme="{DynamicResource MaterialOutlineButton}"
-            />
-
+        <UniformGrid Grid.Row="3" Margin="22,8,22,20" Columns="2">
             <!--  Cancel  -->
             <Button
-                Margin="8"
+                Margin="0,4,8,0"
+                Classes="ytSecondary"
                 Command="{Binding CloseCommand}"
                 Content="{Binding LocalizationManager.CancelButton}"
                 IsCancel="True"
+                Theme="{DynamicResource MaterialOutlineButton}"
+            />
+
+            <!--  Download  -->
+            <Button
+                Margin="8,4,0,0"
+                Classes="ytPrimary"
+                Command="{Binding ConfirmCommand}"
+                Content="{Binding LocalizationManager.DownloadButton}"
+                IsDefault="True"
                 Theme="{DynamicResource MaterialOutlineButton}"
             />
         </UniformGrid>

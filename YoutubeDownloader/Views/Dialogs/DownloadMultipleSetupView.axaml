@@ -11,12 +11,14 @@
     Width="500"
     x:DataType="dialogs:DownloadMultipleSetupViewModel"
 >
-    <Grid RowDefinitions="Auto,*,Auto,Auto">
+    <Grid Background="{DynamicResource YTSurfaceBrush}" RowDefinitions="Auto,*,Auto,Auto">
         <!--  Title  -->
         <TextBlock
             Grid.Row="0"
-            Margin="16"
-            FontSize="19"
+            Margin="22,20,22,14"
+            FontSize="20"
+            FontWeight="SemiBold"
+            Foreground="{DynamicResource YTTextBrush}"
             Text="{Binding Title}"
             TextTrimming="CharacterEllipsis"
         >
@@ -33,8 +35,12 @@
         <!--  Videos  -->
         <Border
             Grid.Row="1"
-            BorderBrush="{DynamicResource MaterialDividerBrush}"
-            BorderThickness="0,1"
+            Margin="22,0"
+            Background="{DynamicResource YTCanvasBrush}"
+            BorderBrush="{DynamicResource YTBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="10"
+            ClipToBounds="True"
         >
             <ListBox
                 ItemsSource="{Binding AvailableVideos}"
@@ -57,7 +63,7 @@
                 <ListBox.Styles>
                     <Style Selector="ListBox">
                         <Style Selector="^ ListBoxItem">
-                            <Setter Property="Padding" Value="8" />
+                            <Setter Property="Padding" Value="10" />
                         </Style>
                     </Style>
                 </ListBox.Styles>
@@ -67,29 +73,33 @@
                             <!--  Thumbnail  -->
                             <Image
                                 Grid.Column="0"
-                                Width="48"
-                                Height="48"
+                                Width="72"
+                                Height="46"
+                                Stretch="UniformToFill"
                                 asyncImageLoader:ImageLoader.Source="{Binding Converter={x:Static converters:VideoToLowestQualityThumbnailUrlStringConverter.Instance}}"
                             />
 
                             <!--  Info  -->
                             <StackPanel
                                 Grid.Column="1"
-                                Margin="8,0,0,0"
+                                Margin="12,0,0,0"
+                                VerticalAlignment="Center"
                                 Orientation="Vertical"
-                                Spacing="8"
+                                Spacing="5"
                             >
                                 <!--  Title  -->
                                 <TextBlock
-                                    FontSize="16"
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    Foreground="{DynamicResource YTTextBrush}"
                                     Text="{Binding Title}"
                                     TextTrimming="CharacterEllipsis"
                                     ToolTip.Tip="{Binding Title}"
                                 />
 
-                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Grid ColumnDefinitions="*,Auto">
                                     <!--  Author  -->
-                                    <StackPanel Orientation="Horizontal" Spacing="3">
+                                    <Grid ColumnDefinitions="Auto,*">
                                         <materialIcons:MaterialIcon
                                             Width="16"
                                             Height="16"
@@ -97,14 +107,16 @@
                                             Kind="UserOutline"
                                         />
                                         <TextBlock
-                                            FontWeight="Light"
+                                            Grid.Column="1"
+                                            Margin="6,0,0,0"
+                                            Foreground="{DynamicResource YTMutedBrush}"
                                             Text="{Binding Author.Title}"
                                             TextTrimming="CharacterEllipsis"
                                         />
-                                    </StackPanel>
+                                    </Grid>
 
                                     <!--  Duration  -->
-                                    <StackPanel Orientation="Horizontal" Spacing="3">
+                                    <StackPanel Grid.Column="1" Margin="8,0,0,0" Orientation="Horizontal" Spacing="3">
                                         <materialIcons:MaterialIcon
                                             Width="16"
                                             Height="16"
@@ -112,12 +124,12 @@
                                             Kind="ClockOutline"
                                         />
                                         <TextBlock
-                                            FontWeight="Light"
+                                            Foreground="{DynamicResource YTMutedBrush}"
                                             Text="{Binding Duration, TargetNullValue=Live}"
                                             TextTrimming="CharacterEllipsis"
                                         />
                                     </StackPanel>
-                                </StackPanel>
+                                </Grid>
                             </StackPanel>
 
                             <!--  Checkmark  -->
@@ -127,6 +139,7 @@
                                 Height="24"
                                 Margin="8,0,0,0"
                                 IsVisible="{Binding $parent[ListBoxItem].IsSelected, Mode=OneWay}"
+                                Foreground="{DynamicResource YTAccentBrush}"
                                 Kind="Check"
                             />
                         </Grid>
@@ -136,7 +149,7 @@
         </Border>
 
         <!--  Preferences  -->
-        <UniformGrid Grid.Row="2" Margin="8" Columns="2">
+        <UniformGrid Grid.Row="2" Margin="14,8,14,0" Columns="2">
             <!--  Container preference  -->
             <ComboBox
                 Margin="8"
@@ -144,7 +157,20 @@
                 ItemsSource="{Binding AvailableContainers}"
                 SelectedItem="{Binding SelectedContainer}"
                 Theme="{DynamicResource MaterialFilledComboBox}"
-            />
+            >
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontWeight="SemiBold" Text="{Binding}" />
+                            <TextBlock
+                                Foreground="{DynamicResource YTAccentBrush}"
+                                IsVisible="{Binding IsAudioOnly}"
+                                Text="{Binding #UserControl.DataContext.LocalizationManager.AudioLabel}"
+                            />
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
 
             <!--  Video quality preference  -->
             <ComboBox
@@ -164,10 +190,21 @@
         </UniformGrid>
 
         <!--  Buttons  -->
-        <UniformGrid Grid.Row="3" Margin="8" Columns="2">
+        <UniformGrid Grid.Row="3" Margin="22,8,22,20" Columns="2">
+            <!--  Cancel  -->
+            <Button
+                Margin="0,4,8,0"
+                Classes="ytSecondary"
+                Command="{Binding CloseCommand}"
+                Content="{Binding LocalizationManager.CancelButton}"
+                IsCancel="True"
+                Theme="{DynamicResource MaterialOutlineButton}"
+            />
+
             <!--  Download  -->
             <Button
-                Margin="8"
+                Margin="8,4,0,0"
+                Classes="ytPrimary"
                 Command="{Binding ConfirmCommand}"
                 IsDefault="True"
                 Theme="{DynamicResource MaterialOutlineButton}"
@@ -179,15 +216,6 @@
                     </TextBlock>
                 </Button.Content>
             </Button>
-
-            <!--  Cancel  -->
-            <Button
-                Margin="8"
-                Command="{Binding CloseCommand}"
-                Content="{Binding LocalizationManager.CancelButton}"
-                IsCancel="True"
-                Theme="{DynamicResource MaterialOutlineButton}"
-            />
         </UniformGrid>
     </Grid>
 </UserControl>

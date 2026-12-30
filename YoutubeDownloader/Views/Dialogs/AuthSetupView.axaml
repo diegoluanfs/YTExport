@@ -8,20 +8,21 @@
     MinWidth="450"
     x:DataType="dialogs:AuthSetupViewModel"
 >
-    <Grid RowDefinitions="Auto,*,Auto">
+    <Grid Background="{DynamicResource YTSurfaceBrush}" RowDefinitions="Auto,*,Auto">
         <!--  Title  -->
         <TextBlock
             Grid.Row="0"
-            Margin="16"
-            FontSize="19"
-            FontWeight="Light"
+            Margin="22,20,22,14"
+            FontSize="20"
+            FontWeight="SemiBold"
+            Foreground="{DynamicResource YTTextBrush}"
             Text="{Binding LocalizationManager.AuthenticationTitle}"
         />
 
         <!--  Content  -->
         <Border
             Grid.Row="1"
-            BorderBrush="{DynamicResource MaterialDividerBrush}"
+            BorderBrush="{DynamicResource YTBorderBrush}"
             BorderThickness="0,1"
         >
             <Panel>
@@ -35,10 +36,10 @@
                     Spacing="16"
                 >
                     <materialIcons:MaterialIcon
-                        Width="196"
-                        Height="196"
+                        Width="88"
+                        Height="88"
                         HorizontalAlignment="Center"
-                        Foreground="{DynamicResource MaterialDividerBrush}"
+                        Foreground="{DynamicResource YTAccentBrush}"
                         Kind="AccountCheck"
                     />
 
@@ -91,7 +92,8 @@
         <!--  Close button  -->
         <Button
             Grid.Row="2"
-            Margin="16"
+            Margin="22,16,22,20"
+            Classes="ytSecondary"
             HorizontalAlignment="Stretch"
             Command="{Binding CloseCommand}"
             Content="{Binding LocalizationManager.CloseButton}"

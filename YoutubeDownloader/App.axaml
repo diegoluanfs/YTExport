@@ -25,6 +25,23 @@
         <materialIcons:MaterialIconStyles />
         <dialogHostAvalonia:DialogHostStyles />
 
+        <!--  YTExport visual hierarchy; existing Material themes and behavior are unchanged.  -->
+        <Style Selector="Button.ytPrimary">
+            <Setter Property="Background" Value="{DynamicResource YTPrimaryBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="{DynamicResource YTPrimaryBrush}" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="MinHeight" Value="42" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <Style Selector="Button.ytSecondary">
+            <Setter Property="Foreground" Value="{DynamicResource YTTextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource YTBorderBrush}" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="MinHeight" Value="42" />
+        </Style>
+
         <!--  Combo box  -->
         <Style Selector="ComboBox">
             <Setter Property="FontSize" Value="14" />
@@ -110,7 +127,7 @@
         <Style Selector="ProgressBar">
             <Setter Property="Minimum" Value="0" />
             <Setter Property="Maximum" Value="1" />
-            <Setter Property="Foreground" Value="{DynamicResource MaterialSecondaryMidBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource YTAccentBrush}" />
             <Setter Property="materialAssists:TransitionAssist.DisableTransitions" Value="True" />
 
             <Style Selector="^:horizontal">
@@ -186,9 +203,23 @@
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Default">
                     <SolidColorBrush x:Key="ToggleBackgroundBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="YTCanvasBrush" Color="#F3F6FA" />
+                    <SolidColorBrush x:Key="YTSurfaceBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="YTBorderBrush" Color="#DCE3ED" />
+                    <SolidColorBrush x:Key="YTTextBrush" Color="#17243A" />
+                    <SolidColorBrush x:Key="YTMutedBrush" Color="#52647A" />
+                    <SolidColorBrush x:Key="YTAccentBrush" Color="#285CC4" />
+                    <SolidColorBrush x:Key="YTPrimaryBrush" Color="#285CC4" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="ToggleBackgroundBrush" Color="#8E8E8E" />
+                    <SolidColorBrush x:Key="YTCanvasBrush" Color="#101722" />
+                    <SolidColorBrush x:Key="YTSurfaceBrush" Color="#1A2433" />
+                    <SolidColorBrush x:Key="YTBorderBrush" Color="#344359" />
+                    <SolidColorBrush x:Key="YTTextBrush" Color="#F0F5FC" />
+                    <SolidColorBrush x:Key="YTMutedBrush" Color="#B1C0D3" />
+                    <SolidColorBrush x:Key="YTAccentBrush" Color="#91B5FF" />
+                    <SolidColorBrush x:Key="YTPrimaryBrush" Color="#285CC4" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
 

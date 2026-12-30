@@ -7,13 +7,14 @@
     Width="500"
     x:DataType="dialogs:MessageBoxViewModel"
 >
-    <Grid RowDefinitions="Auto,*,Auto">
+    <Grid Background="{DynamicResource YTSurfaceBrush}" RowDefinitions="Auto,*,Auto">
         <!--  Title  -->
         <TextBlock
             Grid.Row="0"
-            Margin="16"
-            FontSize="19"
-            FontWeight="Light"
+            Margin="22,20,22,14"
+            FontSize="20"
+            FontWeight="SemiBold"
+            Foreground="{DynamicResource YTTextBrush}"
             Text="{Binding Title}"
             TextTrimming="CharacterEllipsis"
             ToolTip.Tip="{Binding Title}"
@@ -23,22 +24,24 @@
         <Border
             Grid.Row="1"
             Padding="0,8"
-            BorderBrush="{DynamicResource MaterialDividerBrush}"
+            Background="{DynamicResource YTCanvasBrush}"
+            BorderBrush="{DynamicResource YTBorderBrush}"
             BorderThickness="0,1"
         >
             <ScrollViewer
                 HorizontalScrollBarVisibility="Disabled"
                 VerticalScrollBarVisibility="Auto"
             >
-                <TextBlock Margin="16,8" Text="{Binding Message}" TextWrapping="Wrap" />
+                <TextBlock Margin="22,8" Foreground="{DynamicResource YTTextBrush}" Text="{Binding Message}" TextWrapping="Wrap" />
             </ScrollViewer>
         </Border>
 
-        <UniformGrid Grid.Row="2" Margin="8" Columns="{Binding ButtonsCount}">
+        <UniformGrid Grid.Row="2" Margin="14,8,14,12" Columns="{Binding ButtonsCount}">
             <!--  OK  -->
             <Button
                 Margin="8"
                 HorizontalContentAlignment="Stretch"
+                Classes="ytPrimary"
                 Command="{Binding CloseCommand}"
                 IsDefault="True"
                 IsVisible="{Binding IsDefaultButtonVisible}"
@@ -59,6 +62,7 @@
             <Button
                 Margin="8"
                 HorizontalContentAlignment="Stretch"
+                Classes="ytSecondary"
                 Command="{Binding CloseCommand}"
                 IsCancel="True"
                 IsVisible="{Binding IsCancelButtonVisible}"
