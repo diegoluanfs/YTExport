@@ -13,3 +13,5 @@ obj/
 
 # Test results
 TestResults/
+/dist/
+*.log
